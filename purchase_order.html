@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Purchase Orders — Admin</title>
+
+  <link rel="stylesheet" href="css/inventory.css">
+
+  <style>
+    .po-container { display:flex; gap:20px; margin-top:20px; }
+    .lowstock-card, .po-card {
+      background:white; padding:20px;
+      border-radius:12px; border:1px solid #d1d5db;
+      box-shadow:0 4px 10px rgba(0,0,0,0.05);
+    }
+    .lowstock-card { flex: 1 1 65%; max-height:70vh; overflow:auto; }
+    .po-card { flex: 0 0 360px; max-height:70vh; overflow:auto; }
+
+    table { width:100%; border-collapse:collapse; }
+    th, td { padding:10px; border:1px solid #e5e7eb; }
+
+    .btn { padding:8px 12px; border:none; border-radius:6px; font-weight:600; cursor:pointer; }
+    .btn-add { background:#14532D; color:white; }
+    .btn-outline { background:#fff; border:1px solid #d1d5db; }
+    .btn-approve { background:#14532D; color:white; width:100%; padding:12px; margin-top:12px; }
+
+    .small-input { width:70px; text-align:right; }
+
+    .empty { text-align:center; padding:20px; color:#888; }
+
+    /* Generic modal container */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+/* Modal box */
+.modal-content {
+  background: #fff;
+  width: 90%;
+  max-width: 700px;
+  max-height: 90vh;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Scrollable area (table) */
+.modal-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 15px;
+}
+
+/* Footer ALWAYS visible */
+.modal-footer {
+  background: #f5f5f5;
+  padding: 12px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  border-top: 1px solid #ddd;
+  position: sticky;
+  bottom: 0;
+}
+
+
+    .btn-add-all {
+      background:#14532D; color:white; padding:8px 14px; border-radius:6px; cursor:pointer;
+    }
+
+    .tag { padding:4px 8px; border-radius:6px; font-size:12px; font-weight:600; }
+    .tag-completed { background:#86efac; color:#14532D; }
+    .tag-pending { background:#fde68a; color:#92400e; }
+
+    .po-detail.hidden { display:none; }
+    .lowstock-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.lowstock-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.lowstock-actions .btn-outline {
+  padding: 8px 12px;
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  color: #374151;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.15s ease-in-out;
+}
+
+.lowstock-actions .btn-outline:hover {
+  background: #f3f4f6;
+}
+
+#add-all-lowstock {
+  background: #14532D;
+  color: white;
+  padding: 9px 14px;
+  border-radius: 6px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+#add-all-lowstock:hover {
+  background: #0f3e22;
+}
+
+.flex 
+{ 
+  margin-bottom: 20px;
+}
+
+  </style>
+</head>
+
+<body>
+  <div class="admin-layout" id="admin-layout">
+
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">VPM</div>
+        <h2>Admin Panel</h2>
+      </div>
+
+      <nav class="sidebar-nav">
+        <ul>
+          <li><a href="home.html">Dashboard</a></li>
+          <li><a href="product.html">Product Management</a></li>
+          <li><a href="Order_list.html">Order Management</a></li>
+          <li><a href="OrderStatus.html">Order Status</a></li>
+          <li><a href="orderhistory.html">Order History</a></li>
+          <li><a href="inventory.html">Inventory Management</a></li>
+          <li><a href="purchase_order.html" class="active">Purchase Orders</a></li>
+          <li><a href="users.html">User Management</a></li>
+          <li><a href="POS.html">POS</a></li>
+          <li><a href="chat.html">Chat</a></li>
+          <li><a href="sales.html">Sales</a></li>          
+          <li><a href="index.html" class="logout-btn">Log Out</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <div class="main-content-area">
+
+      <header class="header">
+        <button class="mobile-sidebar-toggle" id="mobile-sidebar-toggle">☰</button>
+        <h1>REORDER POINT PURCHASE ORDER</h1>
+      </header>
+
+      <main class="dashboard-content">
+        <div class="dashboard-card">
+          <h2>Low Stock Items (below 10)</h2>
+<div class="flex" style="justify-content:space-between; margin-bottom:10px;">
+
+          <div class="flex" style="justify-content:space-between; margin-bottom:10px;">
+        
+
+            <div class="lowstock-actions">
+               <button id="add-all-lowstock" class="btn-add-all">Add All Low Stock to PO</button>
+              <button id="print-po" class="btn-outline">Print Reorder</button>
+              <button class="btn-outline" onclick="openLowStockModalBeforePrint()">Edit Quantities</button> 
+             
+          </div>
+
+          <div class="po-container">
+
+            <!-- LOW STOCK -->
+            <div class="lowstock-card">
+              <table class="lowstock-table">
+                <thead>
+                  <tr>
+                    <th>Name</th><th>Size</th><th>Stock</th><th>Price</th><th>Qty Needed</th><th></th>
+                  </tr>
+                </thead>
+                <tbody id="lowstock-body">
+                  <tr><td colspan="6" class="empty">Loading…</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- PURCHASE ORDER LIST -->
+            <div class="po-card">
+              <div class="flex" style="justify-content:space-between;">
+                <h3>Purchase Order</h3>
+                <button id="openAddProductBtnPO" class="btn-outline">Add Product</button>
+              </div>
+
+              <table class="po-table">
+                <thead>
+                  <tr>
+                    <th>Product</th>
+                    <th>Qty</th>
+                    <th>—</th>
+                  </tr>
+                </thead>
+                <tbody id="po-body">
+                  <tr><td colspan="3" class="empty">No items added.</td></tr>
+                </tbody>
+              </table>
+
+              <button id="approve-restock" class="btn-approve">Approve Restock</button>
+              <div id="po-status"></div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- PO HISTORY -->
+        <div class="dashboard-card" style="margin-top:25px;">
+          <h2>Purchase Order History</h2>
+          <table class="po-table">
+            <thead><tr><th>Date</th><th>Status</th><th>Items</th><th>Details</th></tr></thead>
+            <tbody id="po-history-body">
+              <tr><td colspan="4" class="empty">Loading…</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- QTY MODALS + ADD PRODUCT MODAL (unchanged) -->
+  <div id="requestModal" class="modal">
+  <div class="modal-content">
+
+    <h2 style="margin:0; padding:15px; border-bottom:1px solid #ddd;">
+      Edit Quantities
+    </h2>
+
+    <div class="modal-body">
+      <table class="add-table">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Current</th>
+            
+            <th>Request Qty</th>
+          </tr>
+        </thead>
+        <tbody id="modal-req-body"></tbody>
+      </table>
+    </div>
+
+    <div class="modal-footer">
+      <button id="modal-cancel" class="btn-outline">Cancel</button>
+      <button id="modal-save" class="btn-add">Save</button>
+    </div>
+
+  </div>
+</div>
+
+
+  <!-- Single item qty modal -->
+  <div id="requiredQtyModal" class="modal">
+    <div class="modal-content" style="width:420px;">
+      <h2>Enter Required Quantity</h2>
+      <p id="modalItemName"></p>
+      <input id="requiredQtyInput" type="number" min="0" style="width:100%;padding:8px;margin-bottom:10px;">
+      <button onclick="closeRequiredQtyModal()" class="btn-outline">Cancel</button>
+      <button onclick="confirmRequiredQty()" class="btn-add">Save</button>
+    </div>
+  </div>
+<!-- ADD PRODUCT TO PO MODAL -->
+<div id="addProductModal" class="modal" styled="
+    display:none; position:fixed; inset:0;
+    background:rgba(0,0,0,0.5);
+    justify-content:center; align-items:center;
+    z-index:9999;
+">
+  <div class="modal-content" style="
+      background:white; width:850px;
+      max-height:80vh; overflow:auto;
+      padding:20px; border-radius:12px;
+  ">
+
+    <h2 style="margin-top:0;">Add Product to Purchase Order</h2>
+
+    <div style="display:flex; gap:10px; margin-bottom:12px;">
+      <input id="addSearch" type="text" placeholder="Search..."
+        style="flex:1; padding:8px; border:1px solid #ccc; border-radius:6px;">
+      
+      <select id="addFilter" style="padding:8px; border-radius:6px;">
+        <option value="">All Items</option>
+        <option value="low">Low Stock Only</option>
+      </select>
+    </div>
+
+    <table style="width:100%; border-collapse:collapse;">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Size</th>
+          <th>Stock</th>
+          <th>Price</th>
+          <th>Qty Needed</th>
+          <th>Add</th>
+        </tr>
+      </thead>
+      <tbody id="addProductTableBody"></tbody>
+    </table>
+
+   <div id="addProductModal" class="modal">
+  <div class="modal-content">
+  
+    <div class="modal-body">
+      <table>
+        <tbody id="addProductTableBody"></tbody>
+      </table>
+    </div>
+
+    <div class="modal-footer">
+      <button id="closeAddProductModal" class="btn-outline">Close</button>
+      <button id="addProductDone" class="btn-primary">Done</button>
+    </div>
+
+  </div>
+</div>
+
+</div>
+
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
+  <script src="firebase-secrets.js"></script>
+  <script type="module" src="js/purchase_order.js"></script>
+</body>
+</html>

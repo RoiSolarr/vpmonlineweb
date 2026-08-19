@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Management</title>
+  <link rel="stylesheet" href="css/product.css">
+</head>
+<body>
+  <div class="admin-layout" id="admin-layout">
+   
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo"> VPM</div>
+        <h2>Admin Panel</h2>
+      </div>
+      <nav class="sidebar-nav">
+        <ul class="sidebar-nav">
+          
+          <li><a href="home.html">Dashboard</a></li>
+
+          <li><a href="product.html" class="active">Product Management</a></li>
+          
+          <li><a href="Order_list.html">Order Management</a></li>
+          <li><a href="OrderStatus.html">Order Status</a></li>
+          <li><a href="orderhistory.html">Order History</a></li>
+          <li><a href="inventory.html">Inventory Management</a></li>
+          <li><a href="purchase_order.html">Purchase Order</a></li>
+          <li><a href="users.html">User Management</a></li>
+          <li><a href="POS.html">POS</a></li>
+           <li><a href="chat.html">Chat</a></li>
+           <li><a href="sales.html">Sales</a></li>
+           <li><a href="index.html" class="logout-btn">Log Out</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <div class="main-content-area" id="main-content-area">
+      <header class="header">
+      
+        <h1>Product Management</h1>
+      </header>
+
+      <main class="dashboard-content">
+        <form id="productForm" class="product-form">
+          <input type="text" id="productName" placeholder="Product Name" required />
+          <input type="text" id="productSize" placeholder="Size" required />
+          <input type="number" id="productPrice" placeholder="Price" required />
+          <input type="url" id="productImageUrl" placeholder="Image URL" required />
+          <button type="submit">Add Product</button>
+        </form>
+
+    
+        <div class="dashboard-card">
+          <h2>Product List</h2>
+
+          <div class="search-container">
+  <div class="search-box">
+    <!-- Search Icon -->
+    <svg class="search-icon" viewBox="0 0 24 24">
+      <path d="M21 21l-4.35-4.35A7.5 7.5 0 1110.5 3a7.5 7.5 0 016.15 13.65z" 
+            fill="none" stroke="#9CA3AF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+
+    <!-- Input Field -->
+    <input type="text" id="searchInput" placeholder="Search by Product ...">
+
+    <!-- Optional Search Button -->
+    <button class="search-button">Search</button>
+  </div>
+</div>
+          <div class="products-table-container">
+            <table class="products-table">
+              <thead>
+                <tr>
+                  <th>Image</th>
+                  <th>Name</th>
+                  <th>Size</th>
+                  <th>Price</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="productBody">
+                <tr class="loading-row">
+                  <td colspan="5" class="loading">Loading products...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
+  <script src="firebase-secrets.js"></script>
+  <script src="js/product.js"></script>
+</body>
+</html>

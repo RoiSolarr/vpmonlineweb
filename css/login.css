@@ -1,0 +1,86 @@
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(#d8d8d8, #363838);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+.container {
+  background:#77bba2;
+  padding: 30px;
+  border-radius: 10px;
+  width: 300px;
+  text-align: center;
+}
+
+
+
+.logo {
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  margin-bottom: 15px;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+  border: none;
+  border-radius: 5px;
+  box-sizing: border-box;
+}
+
+input[type="email"] {
+  text-align: left;
+}
+
+.password-container {
+  position: relative;
+  width: 100%;
+}
+
+.password-container input[type="password"] {
+  width: 100%;
+  padding: 10px 40px 10px 10px;
+  border: none;
+  border-radius: 5px;
+  margin: 10px 0;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+.password-container i {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: #fff;
+  font-size: 18px;
+}
+
+button {
+  width: 100%;
+  height: 40px;
+  padding: 10px 20px;
+  background-color: #14532D;
+  border: none;
+  font-size: 1em;
+  color: #fff;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+/* Make the toggle password icon black */
+#togglePassword {
+  color: black;
+  cursor: pointer;
+  font-size: 18px; /* optional: make it clearer */
+}

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel</title>
+  <link rel="stylesheet" href="css/orderhistory.css">
+</head>
+<body>
+  <div class="admin-layout" id="admin-layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">VPM</div>
+        <h2>Admin Panel</h2>
+      </div>
+      <nav class="sidebar-nav">
+        <ul class="sidebar-nav">
+          <li><a href="home.html">Dashboard</a></li>
+          <li><a href="product.html">Product Management</a></li>
+          <li><a href="Order_list.html">Order Management</a></li>
+          <li><a href="OrderStatus.html">Order Status</a></li>
+          <li><a href="orderhistory.html" class="active">Order History</a></li>
+          <li><a href="inventory.html">Inventory Management</a></li>
+          <li><a href="purchase_order.html">Purchase Order</a></li>
+          <li><a href="users.html">User Management</a></li>
+          <li><a href="POS.html">POS</a></li>
+          <li><a href="chat.html">Chat</a></li>
+          <li><a href="sales.html">Sales</a></li>
+          <li><a href="index.html" class="logout-btn">Log Out</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <div class="main-content-area" id="main-content-area">
+      <header class="header">
+        <h2>Order History</h2>
+
+        <div class="filter-container">
+          <label for="search-name">Customer Name:</label>
+          <input type="text" id="search-name" placeholder="Search by name/date...">
+
+          <label for="date-from">From:</label>
+          <input type="date" id="date-from">
+
+          <label for="date-to">To:</label>
+          <input type="date" id="date-to">
+
+          <button id="search-btn">Search</button>
+          <button id="reset-btn">Reset</button>
+        </div>
+
+        <button id="export-csv-btn" class="export-btn">📤 Export CSV</button>
+      </header>
+
+      <!-- ✅ Dynamic table (Firebase will populate here) -->
+      <div class="orders-table-container">
+        <table class="orders-table">
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Customer</th>
+              <th>Products</th>
+              <th>Date</th>
+              <th>Address</th>
+              <th>Payment</th>
+              <th>Status</th>
+              <th>Vatable Sales</th>
+              <th>VAT</th>
+              <th>Total</th>
+ 
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="order-history-table-body">
+            <!-- Orders from Firebase will be injected here -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="firebase-secrets.js"></script>
+  <script type="module" src="js/orderhistory.js"></script>
+  <!-- ✅ Add back XLSX library -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+<script>
+  document.getElementById("export-csv-btn").addEventListener("click", () => {
+    const table = document.querySelector("table");
+    const rows = Array.from(table.querySelectorAll("tbody tr"))
+      .filter(row => row.style.display !== "none");
+
+    if (!rows.length) {
+      alert("No data to export.");
+      return;
+    }
+
+    // Safely parse numeric totals
+    function parseNumberFromString(s) {
+      if (!s) return 0;
+      return parseFloat(String(s).replace(/[^0-9.\-]/g, "")) || 0;
+    }
+
+    // Build JSON data from visible rows
+    const data = rows.map(row => {
+      const cells = row.querySelectorAll("td, th");
+      return {
+        "Order ID": "'" + (cells[0]?.innerText.trim() || ""),
+        "Customer": cells[1]?.innerText.trim() || "",
+        "Products": cells[2]?.innerText.trim() || "",
+        "Date": cells[3]?.innerText.trim() || "",
+        "Address": cells[4]?.innerText.trim() || "",
+        "Payment": cells[5]?.innerText.trim() || "",
+        "Status": cells[6]?.innerText.trim() || "",
+        "Total": parseNumberFromString(cells[7]?.innerText.trim() || "0")
+      };
+    });
+
+    // Compute Grand Total
+    const grandTotal = data.reduce((sum, row) => sum + row.Total, 0);
+
+    // Create worksheet starting at A4
+    const ws = XLSX.utils.json_to_sheet(data, { origin: "A4" });
+
+    // Add Title and Date
+    const title = "VPM ORDER HISTORY REPORT";
+    const dateLine = "Generated on: " + new Date().toLocaleDateString();
+    XLSX.utils.sheet_add_aoa(ws, [[title]], { origin: "A1" });
+    XLSX.utils.sheet_add_aoa(ws, [[dateLine]], { origin: "A2" });
+
+    // Add Grand Total row after data
+    const totalRow = 4 + data.length;
+    XLSX.utils.sheet_add_aoa(ws, [["", "", "", "", "", "", "Grand Total", grandTotal]], { origin: `A${totalRow + 1}` });
+
+    // Set column widths
+    ws["!cols"] = [
+      { wch: 10 }, // Order ID
+      { wch: 20 }, // Customer
+      { wch: 60 }, // Products
+      { wch: 22 }, // Date
+      { wch: 25 }, // Address
+      { wch: 18 }, // Payment
+      { wch: 15 }, // Status
+      { wch: 15 }  // Total
+    ];
+
+    // Merge Title & Date across columns A–H
+    ws["!merges"] = [
+      { s: { r: 0, c: 0 }, e: { r: 0, c: 7 } },
+      { s: { r: 1, c: 0 }, e: { r: 1, c: 7 } }
+    ];
+
+    // Apply ₱ currency format
+    const currencyFormat = '"₱"#,##0.00';
+    const totalColIndex = 7; // column H
+
+    for (let i = 0; i < data.length; i++) {
+      const cellRef = XLSX.utils.encode_cell({ r: 4 + i, c: totalColIndex });
+      if (ws[cellRef]) {
+        ws[cellRef].t = 'n';
+        ws[cellRef].z = currencyFormat;
+      }
+    }
+
+    // Format Grand Total cell
+    const grandTotalCellRef = XLSX.utils.encode_cell({ r: totalRow, c: totalColIndex });
+    if (ws[grandTotalCellRef]) {
+      ws[grandTotalCellRef].t = 'n';
+      ws[grandTotalCellRef].z = currencyFormat;
+    }
+
+    // Create and download Excel file
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, "Order History");
+    XLSX.writeFile(wb, `VPM_Reports_${new Date().toISOString().split("T")[0]}.xlsx`);
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,39 @@
+<script src="firebase-secrets.js"></script>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getAuth, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import { getDatabase, ref, set } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+  const firebaseConfig = {
+    apiKey: self.firebaseApiKey,
+    authDomain: "vpmonline-99ca1.firebaseapp.com",
+    databaseURL: "https://vpmonline-99ca1-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "vpmonline-99ca1",
+    storageBucket: "vpmonline-99ca1.appspot.com",
+    messagingSenderId: "546519923173",
+    appId: "1:546519923173:web:be9b3045c7041b2b19d70c"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getDatabase(app);
+
+  const email = self.bootstrapAdminEmail; 
+  const password = self.bootstrapAdminPassword;       
+
+  createUserWithEmailAndPassword(auth, email, password)
+    .then((userCredential) => {
+      const user = userCredential.user;
+      return set(ref(db, 'admins/' + user.uid), {
+        email: email,
+        role: 'admin',
+        createdAt: new Date().toISOString()
+      });
+    })
+    .then(() => {
+      console.log("Admin account created");
+    })
+    .catch((error) => {
+      console.error("Error:", error.message);
+    });
+</script>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Management</title>
+  <link rel="stylesheet" href="css/Orderlist.css">
+</head>
+<body>
+  <div class="admin-layout" id="admin-layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo"> VPM</div>
+        <h2>Admin Panel</h2>
+      </div>
+      <nav class="sidebar-nav">
+        <ul class="sidebar-nav">
+          <li><a href="home.html">Dashboard</a></li>
+          <li><a href="product.html">Product Management</a></li>
+          <li><a href="Order_list.html" class="active">Order Management</a></li>
+          <li><a href="OrderStatus.html">Order Status</a></li>
+          <li><a href="orderhistory.html">Order History</a></li>
+          <li><a href="inventory.html">Inventory Management</a></li>
+          <li><a href="purchase_order.html">Purchase Order</a></li>
+          <li><a href="users.html">User Management</a></li>
+          <li><a href="POS.html">POS</a></li>
+          <li><a href="chat.html">Chat</a></li>
+          <li><a href="sales.html">Sales</a></li>
+          <li><a href="index.html" class="logout-btn">Log Out</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <div class="main-content-area" id="main-content-area">
+      <header class="header">
+        <button class="mobile-sidebar-toggle" id="mobile-sidebar-toggle">☰</button>
+        <h1>Order Management</h1>
+      </header>
+
+      <div class="dashboard-card">
+        <div class="page-header">
+        <div class="order-tabs">
+          <button class="tab-btn active" data-filter="all">
+  All <span id="count-all" class="badge">0</span>
+</button>
+
+<button class="tab-btn" data-filter="Pickup">
+  Pickup <span id="count-pickup" class="badge">0</span>
+</button>
+
+<button class="tab-btn" data-filter="Delivery">
+  Delivery <span id="count-delivery" class="badge">0</span>
+</button>
+
+    </div>
+  </div>
+        <div class="orders-table-container">
+          <table class="orders-table">
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Name</th>
+                <th>Phone</th>
+                <th>Products</th>
+                <th>Date & Time</th>
+                <th>Address</th>
+                <th>Order Type</th>
+                <th>Mode of Payment</th>
+                <th>Proof of Payment</th>
+                <th>Status</th>
+                <th>Total Price</th>
+                <th>Down Payment</th>
+                <th>Balance</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="orders-table-body">
+              <tr class="loading-row">
+                <td colspan="12" class="loading">Loading orders...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
+
+  <!-- Your JS file -->
+  <script src="firebase-secrets.js"></script>
+  <script type="module" src="js/Order_list.js"></script>
+</body>
+</html>

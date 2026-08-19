@@ -1,0 +1,563 @@
+/* ================================
+   Base Styles
+================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: #f5f7fa;
+  color: #1a202c;
+}
+
+.admin-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ================================
+   Sidebar (Improved POS Style)
+================================ */
+
+
+
+.sidebar {
+  width: 280px;
+  background: linear-gradient(180deg, #2c5530 0%, #1e3a24 100%);
+  color: #ffffff;
+  padding: 0;
+  box-shadow: 4px 0 20px rgba(0, 0, 0, 0.15);
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  overflow-y: auto;
+  z-index: 1000;
+  transform: translateX(-100%);
+  transition: transform 0.3s ease-in-out;
+}
+
+/* Desktop Sidebar Visible */
+@media (min-width: 768px) {
+  .sidebar {
+    transform: translateX(0);
+  }
+
+ 
+
+  .main-content-area {
+    margin-left: 280px;
+  }
+}
+
+/* Sidebar Header */
+.sidebar-header {
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.2);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  text-align: center;
+}
+
+.sidebar-header .logo {
+  font-size: 32px;
+  font-weight: 800;
+  color: #77bba2;
+  margin-bottom: 8px;
+}
+
+.sidebar-header h2 {
+  font-size: 18px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0;
+}
+
+/* Sidebar Nav */
+.sidebar-nav {
+  flex-grow: 1;
+  padding: 20px 0;
+}
+
+.sidebar-nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar-nav li {
+  margin: 4px 16px;
+  position: relative;
+}
+
+.sidebar-nav a {
+  display: flex;
+  align-items: center;
+  padding: 14px 20px;
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  transition: all 0.3s ease;
+  font-weight: 500;
+  border-radius: 8px;
+  border-left: 4px solid transparent;
+}
+
+.sidebar-nav a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  transform: translateX(8px);
+}
+
+/* Active Item (white dotted bar) */
+.sidebar-nav a.active {
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  border-left: 4px solid transparent;
+}
+
+.sidebar-nav a.active::before {
+  content: '';
+  position: absolute;
+  left: -4px;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  background: repeating-linear-gradient(
+    to bottom,
+    white,
+    white 4px,
+    transparent 4px,
+    transparent 8px
+  );
+  border-radius: 2px;
+}
+
+.sidebar-nav .icon {
+  margin-right: 12px;
+  font-size: 18px;
+  width: 20px;
+  text-align: center;
+}
+
+/* Sidebar Market Section */
+.sidebar-market {
+  margin: 20px 16px;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+}
+
+.market-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.market-header h4 {
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.market-update {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.market-items {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.market-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+}
+
+.market-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateX(4px);
+}
+
+.material-name {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 13px;
+  font-weight: 500;
+  flex: 1;
+}
+
+.material-price {
+  color: #ffd700;
+  font-size: 13px;
+  font-weight: 700;
+  background: rgba(255, 215, 0, 0.1);
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 215, 0, 0.3);
+}
+
+/* ================================
+   Header
+================================ */
+.header {
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+  padding: 16px 30px;
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+  border-bottom: 1px solid #e2e8f0;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  z-index: 999;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.header h1 {
+  font-size: 28px;
+  font-weight: 700;
+  color: #2c5530;
+  margin: 0;
+  
+}
+
+/* Mobile Sidebar Toggle */
+.mobile-sidebar-toggle {
+  display: block;
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: #2c5530;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  margin-right: 15px;
+}
+
+.mobile-sidebar-toggle:hover {
+  background-color: #e2e8f0;
+}
+
+@media (min-width: 768px) {
+  .mobile-sidebar-toggle {
+    display: none;
+  }
+}
+
+/* ================================
+   Main Content Area
+================================ */
+.main-content-area {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  margin-left: 280px;
+  transition: margin-left 0.3s ease-in-out;
+}
+
+.dashboard-content {
+  padding: 32px;
+  flex-grow: 1;
+}
+
+/* Keep your original dashboard cards, tables, and content styles below... */
+
+
+/* ================================
+   Alert Message
+================================ */
+.alert-message {
+  background-color: #fefcbf;
+  color: #744210;
+  padding: 16px 24px;
+  border-radius: 8px;
+  margin-bottom: 32px;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  border-left: 4px solid #d69e2e;
+}
+
+.alert-message .icon {
+  margin-right: 12px;
+  font-size: 24px;
+}
+
+/* ================================
+   Inventory Form
+================================ */
+.inventory-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 32px;
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.08);
+}
+
+.inventory-form input {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  flex: 1 1 18%;
+}
+
+.inventory-form button {
+  padding: 10px 24px;
+  background-color: #00bcd4;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.inventory-form button:hover {
+  background-color: #0097a7;
+}
+
+/* ================================
+   Dashboard Card
+================================ */
+.dashboard-card {
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.06);
+  padding: 24px;
+  min-height: 300px;
+}
+
+/* ================================
+   Orders Table
+================================ */
+.orders-table-container {
+  overflow-x: auto;
+  border-radius: 8px;
+  margin-top: 20px;
+  border: 1px solid #e2e8f0;
+}
+
+.orders-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #ffffff;
+}
+
+.orders-table th,
+.orders-table td {
+  padding: 14px 20px;
+  text-align: left;
+  border: 1px solid #e2e8f0;
+}
+
+.orders-table th {
+  background-color: #f7fafc;
+  font-weight: 600;
+  color: #2d3748;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.orders-table td {
+  font-size: 15px;
+  color: #4a5568;
+}
+
+.orders-table tr:hover {
+  background-color: #f9f9f9;
+  transition: background-color 0.2s ease;
+}
+
+/* Table Action Buttons */
+td button {
+  padding: 6px 12px;
+  margin-right: 8px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.printreceipt-btn {
+  background-color: #ffc107;
+  color: white;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.printreceipt-btn:hover {
+  opacity: 0.85;
+}
+
+
+.delete-btn {
+  background-color: #f44336;
+  color: white;
+}
+
+/* Order Status */
+.orders-table .status {
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  text-transform: capitalize;
+  display: inline-block;
+}
+
+.orders-table .status.accepted {
+  background-color: #c6f6d5;
+  color: #2f855a;
+}
+
+.orders-table .status.rejected {
+  background-color: #fed7d7;
+  color: #c53030;
+}
+
+.orders-table .status.delivered {
+  background-color: #bee3f8;
+  color: #2b6cb0;
+}
+
+.orders-table .status.cancelled {
+  background-color: #e2e8f0;
+  color: #718096;
+}
+
+/* ================================
+   Action Buttons
+================================ */
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.actions .approve-btn {
+  background-color: #4caf50;
+  color: white;
+}
+
+.actions .decline-btn {
+  background-color: #f44336;
+  color: white;
+}
+
+/* ================================
+   Proof Image
+================================ */
+.proof-image {
+  width: 100px;
+  height: auto;
+  object-fit: contain;
+  border-radius: 4px;
+}
+
+/* Tabs Styling */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.order-tabs {
+  display: flex;
+  gap: 10px;
+  background: #f1f5f9;
+  padding: 6px;
+  border-radius: 12px;
+  box-shadow: inset 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.tab-btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  font-weight: 600;
+  color: #64748b;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 14px;
+}
+
+.tab-btn.active {
+  background: #000000;
+  color: white;
+  box-shadow: 0 4px 10px rgba(44, 85, 48, 0.3);
+}
+
+.tab-btn:hover:not(.active) {
+  background: #e2e8f0;
+  color: #2c5530;
+}
+
+.tab-btn .count {
+  margin-left: 6px;
+  background: rgba(255,255,255,0.3);
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.paid-amount {
+  font-weight: 600;
+  color: #166534;
+  text-align: center;
+}
+
+.paid-amount small {
+  display: block;
+  font-size: 11px;
+  color: #6b7280;
+  font-weight: normal;
+}
+
+.remaining-balance.due {
+  color: #dc2626;
+  font-weight: bold;
+  text-align: center;
+}
+
+.remaining-balance.paid {
+  color: #16a34a;
+  font-weight: bold;
+  text-align: center;
+}
+.badge {
+  background: #ff4747;
+  color: white;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 12px;
+  margin-left: 5px;
+}

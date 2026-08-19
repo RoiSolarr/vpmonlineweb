@@ -1,0 +1,182 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>POS System</title>
+  <link rel="stylesheet" href="css/pos.css">
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+</head>
+<body>
+
+  <div class="admin-layout" id="admin-layout">
+   <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo"> VPM</div>
+        <h2>Admin Panel</h2>
+      </div>
+      <nav class="sidebar-nav">
+        <ul class="sidebar-nav">
+          <li><a href="home.html">Dashboard</a></li>
+          <li><a href="product.html">Product Management</a></li>
+          <li><a href="Order_list.html">Order Management</a></li>
+          <li><a href="OrderStatus.html">Order Status</a></li>
+          <li><a href="orderhistory.html">Order History</a></li>
+          <li><a href="inventory.html">Inventory Management</a></li>
+          <li><a href="users.html">User Management</a></li>
+          <li><a href="POS.html">POS</a></li>
+          <li><a href="chat.html">Chat</a></li>
+          <li><a href="sales.html">Sales</a></li>
+           <li><a href="order_receipt.html" class="active">Receipt</a></li>
+          <li><a href="index.html" class="logout-btn">Log Out</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <header class="header">
+        <div class="store-info">
+          <h2>VPM TRADER HARDWARE</h2>
+        </div>
+        <div class="user-info">
+          <span class="avatar">S</span>
+          <span>Admin</span>
+        </div>
+      </header>
+
+      <div class="search-filter">
+        <input type="text" id="search" placeholder="Search products...">
+      </div>
+
+      <section class="pos-body" id="pos-section">
+        <div class="products" id="product-list"></div>
+
+       <div class="cart-container">
+  <h3>🛒 Orders</h3>
+  <div id="cart-items"></div>
+
+  <div class="order-summary">
+  <div>Subtotal: <span id="subtotal">Php 0</span></div>
+  
+  <div style="margin-top:8px;">
+    <label>Delivery Fee: </label>
+   <input type="number" id="delivery-fee" value="0" min="0"
+  oninput="updateTotal()" onfocus="autoClearZero(this)" onblur="restoreZero(this)" style="width:80px;">
+
+  </div>
+
+  <hr>
+  <div><strong>Total: <span id="total">Php 0</span></strong></div>
+</div>
+
+ <button class="checkout-btn" onclick="finishPayment()">Checkout</button>
+
+</div>
+
+
+        <section class="receipt-preview" id="receipt-preview">
+          <h4>Receipt Preview</h4>
+          <div class="receipt-paper" id="receipt-preview-paper">
+            <div class="receipt-logo-wrap">
+              <img src="reallogo.png" alt="VPM Trading Hardware" class="receipt-logo">
+            </div>
+            <h3 class="receipt-title">VPM Trading Hardware</h3>
+            <p class="store-info">
+              Poblacion, Ibaan, Batangas<br>
+              Tel: 0968 498 8766
+            </p>
+            <hr class="receipt-line">
+            <div id="receipt-preview-details">
+              <p style="color:#999;">No items yet.</p>
+            </div>
+            <hr class="receipt-line">
+            <p class="policy">Thank you for shopping with us!<br>Have a great day!</p>
+          </div>
+          <div class="receipt-actions">
+            <button class="checkout print-btn" onclick="printReceipt()">🖨️ Print Receipt</button>
+            <button class="checkout new-order-btn" onclick="newTransaction()">🆕 New Order</button>
+          </div>
+        </section>
+      </section>
+
+      <section class="payment hidden" id="payment-section">
+        <h3>Payment Method</h3>
+        <div class="pay-tabs">
+          <button class="active" onclick="switchPayTab('cash')">Cash</button>
+          <button onclick="switchPayTab('qris')">GCash / QRIS</button>
+          <button onclick="switchPayTab('debit')">Debit</button>
+        </div>
+
+        <div class="pay-option" id="cash-option">
+          <div class="payment-summary">
+            <p>Total: <span id="pay-total">₱0</span></p>
+            <label>Cash</label>
+            <input type="text" id="cash-input" readonly>
+            <p>Change: <span id="change">₱0</span></p>
+          </div>
+          <div class="keypad">
+            <button onclick="addCash('1')">1</button>
+            <button onclick="addCash('2')">2</button>
+            <button onclick="addCash('3')">3</button>
+            <button onclick="addCash('4')">4</button>
+            <button onclick="addCash('5')">5</button>
+            <button onclick="addCash('6')">6</button>
+            <button onclick="addCash('7')">7</button>
+            <button onclick="addCash('8')">8</button>
+            <button onclick="addCash('9')">9</button>
+            <button onclick="addCash('000')">000</button>
+            <button onclick="addCash('0')">0</button>
+            <button onclick="clearCash()">⌫</button>
+          </div>
+        </div>
+
+        <div class="pay-option hidden" id="qris-option">
+          <p>Total: <span id="pay-total-qris">₱0</span></p>
+          <div id="qr-reader" style="width:100%; max-width:300px; margin-top:10px;"></div>
+          <div id="scan-result"></div>
+        </div>
+
+        <div class="pay-option hidden" id="debit-option">
+          <p>Total: <span id="pay-total-debit">₱0</span></p>
+          <p>Please insert card and process payment...</p>
+        </div>
+
+        <button class="pay-btn" onclick="finishPayment()">Pay</button>
+      </section>
+
+      <section class="receipt hidden" id="receipt-section">
+        <div class="receipt-paper" id="receipt-paper">
+          <div class="receipt-logo-wrap">
+            <img src="vpm.png" alt="VPM Trading Hardware" class="receipt-logo">
+          </div>
+          <h3 class="receipt-title" style="text-align:center;margin-top:0;">VPM Trading Hardware</h3>
+          <p class="store-info" style="text-align:center;margin-bottom:8px;">
+            Poblacion, Ibaan, Batangas<br>
+            Tel: (043) 123-4567
+          </p>
+          <hr class="receipt-line">
+
+          <div id="receipt-details">
+            </div>
+
+          <hr class="receipt-line">
+          <p class="policy" style="text-align:center;">
+            Thank you for shopping with us!<br>
+            Have a great day!
+          </p>
+        </div>
+
+        <div class="receipt-actions" style="text-align:center;margin-top:8px;">
+          <button class="checkout print-btn" onclick="printReceipt()">🖨️ Print Receipt</button>
+          <button class="checkout new-order-btn" onclick="newTransaction()">🆕 New Order</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+
+  <script src="firebase-secrets.js"></script>
+  <script src="js/order_receipt.js"></script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inventory Management</title>
+  <link rel="stylesheet" href="css/inventory.css">
+</head>
+<body>
+  <div class="admin-layout" id="admin-layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo"> VPM</div>
+        <h2>Admin Panel</h2>
+      </div>
+      <nav class="sidebar-nav">
+        <ul class="sidebar-nav">
+          <li><a href="home.html">Dashboard</a></li>
+          <li><a href="product.html">Product Management</a></li>
+          <li><a href="Order_list.html">Order Management</a></li>
+          <li><a href="OrderStatus.html">Order Status</a></li>
+          <li><a href="orderhistory.html">Order History</a></li>
+          <li><a href="inventory.html" class="active">Inventory Management</a></li>
+          <li><a href="purchase_order.html">Purchase Order</a></li>
+          <li><a href="users.html">User Management</a></li>
+          <li><a href="POS.html">POS</a></li>
+          <li><a href="chat.html">Chat</a></li>
+          <li><a href="sales.html">Sales</a></li>
+          <li><a href="index.html" class="logout-btn">Log Out</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <div class="main-content-area" id="main-content-area">
+      <header class="header">
+        <button class="mobile-sidebar-toggle" id="mobile-sidebar-toggle" aria-label="Toggle sidebar"></button>
+        <h1>Inventory Management</h1>
+      </header>
+
+      <main class="dashboard-content">
+        <form id="inventoryForm" class="inventory-form">
+          <input type="text" id="productName" placeholder="Product Name" required />
+          <input type="text" id="productSize" placeholder="Size" required />
+          <input type="number" id="productQuantity" placeholder="Quantity" required />
+          <input type="number" id="productPrice" placeholder="Price" required />
+          <button type="submit">Add Item</button>
+        </form>
+
+        <div class="dashboard-card">
+          <h2>Inventory List</h2>
+
+          <div class="search-container">
+            <div id="sortingControls" style="margin-bottom: 15px;">
+              <div style="margin-bottom: 15px;">
+                <div class="sort-container">
+                  <div class="menu">
+                    <a class="link">
+                      Sort by
+                      <!-- FIXED SVG ICON -->
+                      <svg viewBox="0 0 24 24" width="16" height="16">
+                        <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2"/>
+                      </svg>
+                    </a>
+                    <div class="submenu">
+                      <div class="submenu-item"><a class="submenu-link" onclick="setSortMode('quantity')">Stock (Lowest First)</a></div>
+                      <div class="submenu-item"><a class="submenu-link" onclick="setSortMode('name')">Name (A–Z)</a></div>
+                      <div class="submenu-item"><a class="submenu-link" onclick="setSortMode('size')">Size</a></div>
+                      <div class="submenu-item"><a class="submenu-link" onclick="setSortMode('price')">Price</a></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <button onclick="openLowStockModalBeforePrint()" class="print-low-btn">Print Low Stocks</button>
+
+            <div id="lowStockPrintModal" class="modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); justify-content:center; align-items:center; z-index:9999;">
+              <div style="background:white; padding:20px; width:650px; border-radius:10px;">
+                <h2>Review Low Stock Items</h2>
+                <p>Edit quantity needed before printing:</p>
+
+                <table style="width:100%; border-collapse:collapse; margin-top:10px;">
+                  <thead>
+                    <tr>
+                      <th>Name</th>
+                      <th>Size</th>
+                      <th>Current</th>
+                      <th>Qty Needed</th>
+                    </tr>
+                  </thead>
+                  <tbody id="lowStockPrintTable"></tbody>
+                </table>
+
+                <div style="text-align:right; margin-top:20px;">
+                  <button onclick="closeLowStockPrintModal()">Cancel</button>
+                  <button onclick="continueToPrintLowStock()">Continue to Print</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="search-box">
+              <div class="search-box">
+                <svg class="search-icon" viewBox="0 0 24 24">
+                  <path d="M21 21l-4.35-4.35A7.5 7.5 0 1110.5 3a7.5 7.5 0 016.15 13.65z" fill="none" stroke="#9CA3AF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <input type="text" id="searchInput" placeholder="Search by Product ...">
+                <button class="search-button">Search</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="orders-table-container">
+            <table class="orders-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Size</th>
+                  <th>Quantity</th>
+                  <th>Price</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="inventoryBody">
+                <tr class="loading-row">
+                  <td colspan="5" class="loading">Loading inventory...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- REQUIRED MODALS -->
+  <div id="requiredStockModal" class="modal">
+    <div class="modal-content">
+      <h2>Set Target Stock Level</h2>
+      <p>Enter the desired stock level for every low-stock item:</p>
+      <input type="number" id="requiredStockInput" class="small-input" placeholder="e.g. 50" min="1" />
+      <div class="modal-actions">
+        <button class="btn" onclick="closeRequiredStockModal()">Cancel</button>
+        <button class="btn btn-approve" onclick="confirmRequiredStock()">Apply</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="requiredQtyModal" class="modal">
+    <div class="modal-content">
+      <h2>Set Quantity Needed</h2>
+      <p id="modalItemName" style="font-weight:600;"></p>
+      <input type="number" id="requiredQtyInput" class="small-input" placeholder="Enter Qty Needed" min="1" />
+      <div class="modal-actions">
+        <button class="btn" onclick="closeRequiredQtyModal()">Cancel</button>
+        <button class="btn btn-approve" onclick="confirmRequiredQty()">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
+  <script src="firebase-secrets.js"></script>
+  <script src="js/inventory.js"></script>
+</body>
+</html>

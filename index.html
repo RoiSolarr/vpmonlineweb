@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Login</title>
+
+  <!-- Font Awesome for the eye icon -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <!-- Your custom CSS -->
+  <link rel="stylesheet" href="css/login.css" />
+</head>
+<body>
+  <div class="container">
+    <img src="reallogo.png" alt="Admin Logo" class="logo"/>
+    <h2>Admin Login</h2>
+
+    <form id="loginForm"> 
+      <div>
+        <input type="email" id="loginEmail" placeholder="Email" required />
+      </div>
+
+      <div class="password-container">
+        <input type="password" id="passwordInput" placeholder="Enter your password" required />
+        <i id="togglePassword" class="fa-solid fa-eye-slash" role="button" tabindex="0" aria-label="Toggle password visibility"></i>
+      </div>
+
+      <button type="submit" id="loginButton">Login</button>
+    </form>
+  </div>
+
+  <script src="firebase-secrets.js"></script>
+  <script type="module" src="js/login.js"></script>
+
+  <script>
+    // Toggle password visibility
+    const togglePassword = document.getElementById("togglePassword");
+    const passwordInput = document.getElementById("passwordInput");
+
+    togglePassword.addEventListener("click", () => {
+      const type = passwordInput.type === "password" ? "text" : "password";
+      passwordInput.type = type;
+      togglePassword.classList.toggle("fa-eye");
+      togglePassword.classList.toggle("fa-eye-slash");
+    });
+  </script>
+</body>
+</html>

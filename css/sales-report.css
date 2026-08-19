@@ -1,0 +1,524 @@
+/* ==================== sales-report.css ==================== */
+
+:root {
+  --bg:#f6f7fb;
+  --card:#fff;
+  --accent:#222;
+  --muted:#666;
+  --accent-2:#111;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: Inter, system-ui, Segoe UI, Roboto, Arial;
+  background: var(--bg);
+  color: var(--accent);
+  margin: 0;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 18px auto;
+  padding: 18px;
+}
+
+.top {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.top h1 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.controls {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.filters {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.filters input[type=search],
+.filters input[type=date],
+.filters select {
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+  background: #fff;
+}
+
+.filters button {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 0;
+  background: #111;
+  color: #fff;
+}
+
+.actions button {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 0;
+  background: #2b6fef;
+  color: #fff;
+  margin-left: 6px;
+}
+
+.summary-panel {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.summary-card {
+  background: var(--card);
+  padding: 12px;
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(18,24,34,0.04);
+}
+
+.summary-card .label {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.summary-card .value {
+  font-weight: 700;
+  margin-top: 6px;
+}
+
+.summary-card .value.highlight {
+  color: #0a7a17;
+  font-size: 18px;
+}
+
+.table-wrap {
+  background: var(--card);
+  border-radius: 10px;
+  padding: 8px;
+  overflow: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+thead th {
+  font-weight: 700;
+  padding: 10px 8px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+
+tbody td {
+  padding: 10px 8px;
+  border-bottom: 1px solid #f2f4f7;
+}
+
+
+
+
+.status {
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.status.completed { background:#dff7e1; color:#0a7a17; }
+.status.declined  { background:#ffecec; color:#b41b1b; }
+.status.delivered { background:#fff6d9; color:#a36a00; }
+
+.actions .btn {
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 0;
+  background: #eee;
+}
+
+.footer {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 3000;
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.25s ease;
+}
+.modal.show {
+  opacity: 1;
+  pointer-events: all;
+}
+.modal-content {
+  background: white;
+  width: 450px;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  animation: pop 0.25s ease;
+}
+@keyframes pop {
+  from { transform: scale(0.85); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+.modal-close {
+  float: right;
+  font-size: 26px;
+  cursor: pointer;
+}
+.modal-btn {
+  margin-top: 15px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: none;
+  background: #0d6efd;
+  color: white;
+  width: 100%;
+  cursor: pointer;
+}
+.modal-summary div {
+  margin: 4px 0;
+}
+
+/* Charts */
+.charts-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 18px;
+  margin: 25px 0;
+}
+
+.chart-card {
+  padding: 18px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+}
+
+.chart-card h2 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+/* Fixed table layout */
+table { table-layout: fixed; }
+
+table th:nth-child(1), table td:nth-child(1) { width: 70px; }
+table th:nth-child(2), table td:nth-child(2) { width: 140px; }
+table th:nth-child(3), table td:nth-child(3) { width: 150px; }
+
+table th:nth-child(4), table td:nth-child(4) {
+  width: 320px;
+  word-wrap: break-word;
+  white-space: normal;
+}
+
+table th:nth-child(5), table td:nth-child(5) { width: 120px; }
+table th:nth-child(6), table td:nth-child(6) { width: 100px; }
+
+table th:nth-child(7),
+table td:nth-child(7),
+table th:nth-child(8),
+table td:nth-child(8),
+table th:nth-child(9),
+table td:nth-child(9) {
+  width: 130px;
+  text-align: right;
+}
+
+table th:nth-child(10), table td:nth-child(10) {
+  width: 120px;
+  text-align: center;
+}
+
+.action-btn,
+.actions .btn {
+  width: 75px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: #e5e7eb;
+  border: 0;
+  cursor: pointer;
+  text-align: center;
+}
+
+tbody td:nth-child(4) {
+  line-height: 1.35;
+  font-size: 12px;
+}
+
+tbody tr { height: auto; }
+
+/* Print optimizations */
+@media print {
+  @page { size: landscape; margin: 10mm; }
+  body { background: #fff !important; }
+
+  #sidebar, .sidebar, .side-nav { display: none !important; }
+  .controls, .filters, .actions, .charts-section, .chart-card,
+  #filter-section, #topbar, button { display: none !important; }
+
+  #main, .main-content, .content, .container {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 10px !important;
+  }
+
+  table {
+    width: 100% !important;
+    table-layout: fixed !important;
+    font-size: 11px !important;
+  }
+
+  th, td { padding: 6px 6px !important; }
+}
+
+/* Print product visibility tweaks */
+@media print {
+  table { table-layout: auto !important; width: 100% !important; }
+  table th:nth-child(4), table td:nth-child(4) {
+    width: auto !important;
+    max-width: none !important;
+    white-space: normal !important;
+    word-wrap: break-word !important;
+  }
+  tbody td { padding: 6px 4px !important; }
+  @page { size: A4 landscape; margin: 10mm; }
+}
+
+/* ================= ITEMIZED PRODUCT PRINT STYLE ================= */
+/* ================= ITEMIZED PRODUCT PRINT STYLE ================= */
+@media print {
+
+  /* Make product column auto-expanding */
+  td:nth-child(4) {
+    white-space: normal !important;
+    padding-top: 4px !important;
+    padding-bottom: 4px !important;
+  }
+
+  /* Each product item printed as clean line */
+  .print-item {
+    display: block;
+    font-size: 11px;
+    line-height: 1.25;
+    margin-bottom: 2px;
+    white-space: nowrap;
+  }
+}
+
+.delete-btn {
+    background: #e63946 !important;
+    color: white !important;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.delete-btn:hover {
+    background: #b32833 !important;
+}
+
+/* ================= EXPORT BUTTONS – MATCH SALES REPORT THEME ================= */
+
+.actions button,
+#exportUsersBtn,
+#exportUsersCSV,
+#exportUsersExcel,
+#exportUsersPDF {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: none;
+  font-size: 13px;
+  cursor: pointer;
+  color: #fff;
+  transition: 0.2s ease;
+}
+
+/* XLSX (Blue — matches Export XLSX button theme) */
+#export-csv-btn,
+#exportUsersExcel {
+  background: #2b6fef;
+}
+#export-csv-btn:hover,
+#exportUsersExcel:hover {
+  background: #1f56c4;
+}
+
+/* PDF (Red) */
+#export-pdf-btn,
+#exportUsersPDF {
+  background: #b41b1b;
+}
+#export-pdf-btn:hover,
+#exportUsersPDF:hover {
+  background: #8c1414;
+}
+
+/* PRINT (Dark) */
+#print-btn,
+#exportUsersCSV {
+  background: #222;
+}
+#print-btn:hover,
+#exportUsersCSV:hover {
+  background: #111;
+}
+
+/* Container for user export buttons */
+.export-buttons {
+  display: flex;
+  gap: 10px;
+  margin: 10px 0 18px 0;
+}
+
+@media (max-width: 600px) {
+  .export-buttons {
+    flex-direction: column;
+  }
+  .export-buttons button {
+    width: 100%;
+  }
+}
+
+
+.enhanced-charts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+  gap: 25px;
+  margin-top: 20px;
+}
+
+.chart-box {
+  background: #ffffff;
+  padding: 22px;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  border: 1px solid #e6e6e6;
+}
+
+.chart-box h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: #2c2c2c;
+}
+
+.chart-sub {
+  margin: 0 0 10px 0;
+  font-size: 13px;
+  color: #777;
+}
+
+/* FIX LOGOUT BUTTON SPACING */
+.logout-btn {
+  margin-top: 0px !important;
+}
+
+.report-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.report-logo {
+    width: 100px; /* adjust size */
+    height: auto;
+    display: block;
+    margin: 0 auto 10px auto;
+}
+
+/* Logo wrapper */
+/* Logo wrapper */
+.sales-logo {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 10px 0 25px 0;
+  padding: 10px 0;
+}
+
+/* Logo styling */
+.logo-image {
+  width: 180px;          /* smaller, clean size */
+  height: auto;
+  object-fit: contain;
+  border-radius: 12px;
+  padding: 8px;
+  background: #ffffff;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+  transition: transform 0.25s ease;
+}
+
+/* Clean hover animation */
+.logo-image:hover {
+  transform: scale(1.05);
+}
+
+@media print {
+  /* Show print header */
+  #print-header {
+    display: block !important;
+    margin-bottom: 20px;
+  }
+
+  /* Hide UI elements */
+  .sidebar,
+  .header,
+  .filters,
+  .actions,
+  .top .controls,
+  #print-btn,
+  #export-csv-btn,
+  #export-pdf-btn {
+    display: none !important;
+  }
+
+  /* Expand printed content full width */
+  .main-content-area {
+    margin-left: 0 !important;
+    width: 100% !important;
+  }
+}
+
+/* Force-print class applies print layout to normal page */
+.force-print {
+  width: 100% !important;
+}
+
+.force-print .dashboard-content {
+  margin: 0 auto !important;
+  max-width: 1100px !important;
+  padding: 0 !important;
+}
+
+/* Use your print styling */
+@media print {
+  .dashboard-content {
+    margin: 0 auto !important;
+    max-width: 1100px !important;
+    padding: 0 !important;
+  }
+}

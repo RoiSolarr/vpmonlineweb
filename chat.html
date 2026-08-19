@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat with User</title>
+    <link rel="stylesheet" href="css/chat.css">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+<body>
+   <div class="admin-layout" id="admin-layout">
+   <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo"> VPM</div>
+        <h2>Admin Panel</h2>
+      </div>
+      <nav class="sidebar-nav">
+        <ul class="sidebar-nav">
+                    <li><a href="home.html">Dashboard</a></li>
+                    <li><a href="product.html">Product Management</a></li>
+                    <li><a href="Order_list.html">Order Management</a></li>
+                    <li><a href="OrderStatus.html">Order Status</a></li>
+                    <li><a href="orderhistory.html">Order History</a></li>
+                    <li><a href="inventory.html">Inventory Management</a></li>
+                    <li><a href="purchase_order.html">Purchase Order</a></li>
+                    <li><a href="users.html">User Management</a></li>
+                    <li><a href="POS.html">POS</a></li>
+                    <li><a href="chat.html" class="active">Chat</a></li>
+                    <li><a href="sales.html">Sales</a></li>                    
+                    <li><a href="index.html" class="logout-btn">Log Out</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="chat-container">
+            <div class="user-list">
+                <div class="user-list-header">
+                    <h3>Recent Conversations</h3>
+                    <i class='bx bx-plus' id="addUserBtn" title="Start New Chat"></i>
+                </div>
+
+                <!-- 🔎 Search bar added here -->
+                <h3>Select user to chat</h3>
+                <input type="text" id="userSearch" placeholder="Search user..." 
+                    style="width: 100%; padding: 8px; margin: 5px 0; border: 1px solid #ccc; border-radius: 5px;">
+                <div class="user-list"></div>
+               
+
+                <div id="userModal" class="modal">
+                    <div class="modal-content">
+                        <span class="close">&times;</span>
+                        <h3>Select User to Chat</h3>
+                        <input type="text" id="modalUserSearch" placeholder="Search user..." 
+           style="width: 100%; padding: 8px; margin: 8px 0; border: 1px solid #ccc; border-radius: 5px;">
+                        <div id="activeUsersList"></div>
+                    </div>
+                </div>
+           
+                <div class="user">
+                  
+                    <span class="time"></span>
+                </div>
+            </div>
+
+            <div class="chat-window">
+                <div class="chat-header">
+                    <i class='bx bx-arrow-back' id="backArrow"></i>
+                    <img src="https://cdn-icons-png.flaticon.com/512/194/194938.png" alt="avatar" id="chatHeaderAvatar">
+                    <span class="chat-username" id="chatHeaderUsername"></span>
+                </div>
+
+                <div class="messages"></div>
+
+                <form class="chat-input">
+                    <input type="text" placeholder="Type your messages here..." />
+                    <button type="submit">Send</button>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <script src="firebase-secrets.js"></script>
+    <script type="module" src="js/chat.js"></script>
+</body>
+</html>

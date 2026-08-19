@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <!-- Chart.js (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+  <div class="admin-layout" id="admin-layout">
+   
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo"> VPM</div>
+        <h2>Admin Panel</h2>
+      </div>
+      <nav class="sidebar-nav">
+        <ul class="sidebar-nav">
+          <li><a href="#" class="active"><span class="icon"></span> Dashboard</a></li>
+          <li><a href="product.html">Product Management</a></li>
+          <li><a href="Order_list.html">Order Management</a></li>
+          <li><a href="OrderStatus.html">Order Status</a></li>
+          <li><a href="orderhistory.html">Order History</a></li>
+          <li><a href="inventory.html">Inventory Management</a></li>
+          <li><a href="purchase_order.html">Purchase Order</a></li>
+          <li><a href="users.html">User Management</a></li>
+          <li><a href="POS.html">POS</a></li>
+          <li><a href="chat.html">Chat</a></li>
+          <li><a href="sales.html">Sales</a></li>
+          <li><a href="index.html" class="logout-btn">Log Out</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <!-- 🧩 MAIN CONTENT -->
+    <div class="main-content-area" id="main-content-area">
+      <header class="header">
+        <button class="mobile-sidebar-toggle" id="mobile-sidebar-toggle">☰</button>
+        <div class="header-content">
+          <h1>Dashboard Overview</h1>
+          <div class="user-info"></div>
+        </div>
+      </header>
+
+      <main class="dashboard-content">
+        <div class="dashboard-header">
+          <div class="time-filter-container"></div>
+        </div>
+
+        <!-- Info cards -->
+        <div class="info-cards-grid">
+          <a href="sales.html ">
+            <div class="info-card revenue">
+              <div class="info-card-text">
+                <div class="value" id="totalRevenue">₱0</div>
+                <div class="label">Sales (Revenue)</div>
+                <div class="trend positive"></div>
+              </div>
+              <div class="info-card-icon"><span class="icon">₱</span></div>
+            </div>
+          </a>
+
+          <a href="orderhistory.html" class="info-card-link">
+            <div class="info-card sales">
+              <div class="info-card-text">
+                <div class="value" id="totalSales">0</div>
+                <div class="label">All Orders</div>
+                <div class="trend positive"></div>
+              </div>
+              <div class="info-card-icon"><span class="icon">🛒</span></div>
+            </div>
+          </a>
+
+          <a href="users.html" class="info-card-link">
+            <div class="info-card customer">
+              <div class="info-card-text">
+                <div class="value" id="totalCustomers">Loading...</div>
+                <div class="label">Active Customers</div>
+                <div class="trend positive"></div>
+              </div>
+              <div class="info-card-icon"><span class="icon">👥</span></div>
+            </div>
+          </a>
+
+          <a href="inventory.html" class="info-card-link">
+            <div class="info-card inventory">
+              <div class="info-card-text">
+                <div class="value" id="lowStockCount">Loading...</div>
+                <div class="label">Low Stock Items</div>
+                <div class="trend negative"></div>
+              </div>
+              <div class="info-card-icon"><span class="icon">📉</span></div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Charts + Activity -->
+        <div class="dashboard-sections-grid">
+
+          <!-- Revenue Overview -->
+       <!-- Revenue Overview -->
+<div class="dashboard-card">
+    <div class="card-header">
+        <h2>Revenue Overview</h2>
+        <select class="time-filter" id="revenueFilter">
+            <option value="7">Last 7 days</option>
+            <option value="30" selected>Last 30 days</option>
+            <option value="90">Last 90 days</option>
+        </select>
+    </div>
+
+    <div class="chart-container">
+        <canvas id="revenueChart" style="height:260px;"></canvas>
+    </div>
+</div>
+
+<!-- Orders Overview -->
+<div class="dashboard-card">
+    <div class="card-header">
+        <h2>Orders Overview</h2>
+       
+            
+           
+         
+        </select>
+    </div>
+
+    <div class="chart-container">
+        <canvas id="ordersChart" style="height:200px;"></canvas>
+    </div>
+</div>
+
+
+
+
+          <!-- Recent Activities -->
+          <div class="dashboard-card">
+            <div class="card-header">
+              <h2>Active Orders</h2>
+              <a class="view-all" href="Order_list.html">All</a>
+            </div>
+            <ul class="activities-list" id="recentActivities">
+              <li>Loading activities...</li>
+            </ul>
+          </div>
+
+          <!-- Top Selling -->
+          <div class="dashboard-card">
+            <div class="card-header"><h2>Top Selling Products</h2></div>
+            <div class="products-list" id="topSellingProducts">
+              <div>Loading data...</div>
+            </div>
+          </div>
+
+          <!-- Quick Actions -->
+          <div class="dashboard-card">
+            <div class="card-header"><h2>Quick Actions</h2></div>
+            <div class="quick-actions">
+              <button id="newOrderBtn" class="action-btn primary"><span class="action-icon">➕</span><span>New Order</span></button>
+              <button id="manage-inventory-btn" class="action-btn secondary"><span class="action-icon">📦</span><span>Manage Inventory</span></button>
+              <button id="customer-btn" class="action-btn secondary"><span class="action-icon">👥</span><span>View Customers</span></button>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="reset-button">
+          <button id="resetSalesBtn" class="action-btn danger">Reset Sales Data</button>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="firebase-secrets.js"></script>
+  <script src="js/script.js" type="module"></script>
+</body>
+</html>
